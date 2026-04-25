@@ -1,0 +1,54 @@
+# User data — NEVER commit
+config/profile.yml
+modes/_profile.md
+portals.yml
+
+# Personal content
+essays/*
+!essays/.gitkeep
+aid-letters/*
+!aid-letters/.gitkeep
+reports/*
+!reports/.gitkeep
+output/*
+!output/.gitkeep
+
+# Data
+data/applications.md
+data/pipeline.md
+data/scan-history.tsv
+data/deadlines.md
+
+# Batch processing
+batch/
+!batch/batch-prompt.md
+
+# Update system
+.update-dismissed
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Playwright
+test-results/
+playwright-report/
+
+# Local overrides
+VERSION.local

@@ -1,0 +1,184 @@
+# Student-Ops Profile Configuration
+# Copy this file to config/profile.yml and fill in your details.
+# This is the single source of truth for your data across all modes.
+
+student:
+  stage: high_school          # high_school | undergrad | recent_grad | grad_school
+  full_name: "Alex Rivera"
+  email: "alex@example.com"
+  phone: "+1-555-0123"
+  location: "Austin, TX"
+  graduation_year: 2027       # HS graduation year or undergrad graduation year
+  linkedin: ""
+  portfolio_url: ""
+  github: ""
+
+academics:
+  # High school or undergrad transcript snapshot
+  gpa_unweighted: 3.85
+  gpa_weighted: 4.35
+  gpa_scale: 4.0
+  class_rank: "top 10%"       # or null
+  # Test scores — leave blank/null if not taken
+  sat:
+    total: 1450
+    math: 740
+    ebrw: 710
+  act: null
+  ap_courses:
+    - name: "AP Calc BC"
+      score: 5
+    - name: "AP CS A"
+      score: 4
+    - name: "AP Lang"
+      score: 4
+  ib_courses: []
+  honors_classes: []
+  strongest_subjects:
+    - "Math"
+    - "Computer Science"
+
+# ============================================================
+# For undergrads / grad applicants, use these sections instead
+# ============================================================
+# undergrad:
+#   university: "UT Austin"
+#   major: "Computer Science"
+#   minor: "Mathematics"
+#   year: "junior"
+#   cumulative_gpa: 3.7
+#   major_gpa: 3.85
+#   relevant_coursework:
+#     - "Data Structures"
+#     - "Machine Learning"
+#   research_experience: []
+#   publications: []
+
+extracurriculars:
+  - name: "Robotics Club"
+    role: "Captain"
+    years: 3
+    hours_per_week: 10
+    hero_achievement: "Led team to state finals"
+  - name: "Debate Team"
+    role: "Member"
+    years: 2
+    hours_per_week: 4
+    hero_achievement: "Regional semifinalist"
+
+achievements:
+  - "National Merit Commended Scholar"
+  - "Regional Science Fair 2nd place"
+
+work_experience:
+  - title: "Tutor"
+    org: "Self-employed"
+    dates: "2024-present"
+    summary: "Tutored 8 students in AP Calculus"
+
+interests:
+  # What subjects/activities genuinely excite the student
+  - "Artificial intelligence and robotics"
+  - "Mathematical problem-solving"
+  - "Music composition"
+
+dislikes:
+  # What the student wants to avoid in college/career
+  - "Memorization-heavy classes"
+  - "Rural/isolated locations"
+
+narrative:
+  # The student's story — this powers the essay mode
+  headline: "Math kid turned robotics captain turned aspiring AI researcher"
+  hook: "Built a prosthetic arm for a classmate using spare club funds and a 3D printer"
+  superpowers:
+    - "Turning abstract math into working hardware"
+    - "Leading teams without bossing people around"
+    - "Self-teaching new technical skills quickly"
+  defining_moments:
+    - title: "The prosthetic arm project"
+      story: "Classmate lost use of his left hand after an accident. Over 6 months I designed, printed, and iterated on a simple assistive device that let him type again. Learned CAD, Arduino, and how to talk to a doctor."
+      url: ""
+  proof_points:
+    - name: "Robotics state finals"
+      year: 2025
+      hero_metric: "Top 8 out of 120 teams"
+    - name: "Self-taught AI project"
+      year: 2024
+      hero_metric: "Published to GitHub, 12 stars, used by 3 classmates"
+
+career_goals:
+  short_term:
+    - "Major in CS or AI-related field"
+    - "Undergrad research experience"
+  long_term:
+    - "AI research (industry or PhD)"
+    - "Build technology for accessibility"
+  target_fields:
+    - "Computer Science"
+    - "Artificial Intelligence"
+    - "Electrical Engineering"
+    - "Biomedical Engineering"
+
+financial:
+  aid_needed: true
+  max_out_of_pocket_per_year: 25000     # USD
+  family_income_bracket: "middle"        # low | middle | upper-middle | high
+  fafsa_filed: false
+  css_profile_filed: false
+  international_student: false
+  needs_visa: false
+
+geographic_preferences:
+  preferred_regions:
+    - "Northeast"
+    - "California"
+    - "Texas"
+  avoid_regions: []
+  urban_vs_rural: "urban or suburban"    # urban | suburban | rural | any
+  max_distance_from_home: null           # miles, or null for any
+
+application_strategy:
+  # Reach/match/safety balance. Conservative students: 2/4/3. Aggressive: 5/3/1.
+  target_counts:
+    reach: 3
+    match: 5
+    safety: 3
+  ed_strategy: "undecided"               # apply ED, apply EA, regular only, undecided
+  ed_school: null                        # if ED, which school
+  applying_to:
+    - "Four-year universities"
+    # - "Community college transfer pathway"
+    # - "Trade school"
+    # - "Gap year programs"
+
+lists:
+  # Populate as the pipeline progresses
+  reach: []
+  match: []
+  safety: []
+
+internship_targets:
+  # For undergrads / juniors considering summer internships
+  roles: []
+  industries: []
+  locations: []
+
+# ============================================================
+# International students: uncomment and configure
+# ============================================================
+# international:
+#   home_country: ""
+#   visa_type_needed: "F-1"
+#   english_proficiency:
+#     toefl: null
+#     ielts: null
+#     duolingo: null
+#   need_i20: true
+
+# ============================================================
+# Language / locale
+# ============================================================
+language:
+  modes_dir: "modes"         # use modes/es for Spanish, modes/fr for French, etc.
+  output_language: "en"

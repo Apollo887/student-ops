@@ -1,0 +1,41 @@
+{
+  "name": "student-ops",
+  "version": "0.1.0",
+  "description": "AI college & career planning pipeline — evaluate schools, draft essays, hunt scholarships, compare aid packages, track applications.",
+  "type": "module",
+  "scripts": {
+    "scan": "node scan.mjs",
+    "merge": "node merge-tracker.mjs",
+    "verify": "node verify-pipeline.mjs",
+    "update:check": "node update-system.mjs check",
+    "update:apply": "node update-system.mjs apply",
+    "test": "node test-all.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "playwright": "^1.45.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "college-admissions",
+    "scholarships",
+    "financial-aid",
+    "ai",
+    "claude-code",
+    "student-planning",
+    "essay-assistant",
+    "career-planning"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Apollo887/student-ops.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Apollo887/student-ops/issues"
+  },
+  "homepage": "https://github.com/Apollo887/student-ops#readme"
+}

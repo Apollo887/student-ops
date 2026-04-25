@@ -1,0 +1,147 @@
+# Student-Ops Portal Configuration
+# Copy to portals.yml and customize.
+# These are the data sources scan.mjs queries.
+
+# =====================================================
+# University sources
+# =====================================================
+universities:
+  # Federal / free data sources
+  - id: college_scorecard
+    name: "College Scorecard"
+    type: api
+    url: "https://api.data.gov/ed/collegescorecard/v1/schools"
+    requires_key: true
+    env: COLLEGE_SCORECARD_API_KEY
+    # Free key at https://collegescorecard.ed.gov/data/api-documentation/
+    filters:
+      degrees_awarded_predominant: 3   # 3 = bachelor's
+      # Add region, size, admission rate filters here
+
+  - id: ipeds
+    name: "IPEDS"
+    type: scrape
+    url: "https://nces.ed.gov/ipeds/"
+    requires_key: false
+    notes: "Federal data, requires scraping their data center"
+
+# Specific schools to pull Common Data Sets from
+# (CDS is the gold standard for admit rates and middle-50 stats)
+common_data_sets:
+  - name: "MIT"
+    cds_url_pattern: "https://web.mit.edu/ir/cds/"
+  - name: "Stanford"
+    cds_url_pattern: "https://ucomm.stanford.edu/cds/"
+  # Add schools the student is considering
+
+# =====================================================
+# Scholarship sources
+# =====================================================
+scholarships:
+  - id: fastweb
+    name: "Fastweb"
+    type: scrape
+    url: "https://www.fastweb.com"
+    requires_login: true
+    notes: "Requires user to create account; scrape matches after login"
+
+  - id: bigfuture
+    name: "College Board BigFuture"
+    type: scrape
+    url: "https://bigfuture.collegeboard.org/scholarship-search"
+    requires_login: true
+
+  - id: scholarships_com
+    name: "Scholarships.com"
+    type: scrape
+    url: "https://www.scholarships.com"
+    requires_login: false
+
+  - id: niche
+    name: "Niche Scholarships"
+    type: scrape
+    url: "https://www.niche.com/colleges/scholarships"
+    requires_login: true
+
+# Curated named scholarships worth always checking
+named_scholarships:
+  - name: "Gates Millennium Scholars"
+    url: "https://www.thegatesscholarship.org"
+    deadline_month: 9
+    eligibility: "URM, Pell-eligible, top 20% class rank"
+  - name: "Coca-Cola Scholars"
+    url: "https://www.coca-colascholarsfoundation.org"
+    deadline_month: 10
+    eligibility: "HS seniors, leadership, academic excellence"
+  - name: "Jack Kent Cooke Foundation"
+    url: "https://www.jkcf.org"
+    deadline_month: 11
+    eligibility: "High-achieving low-income"
+  - name: "QuestBridge National College Match"
+    url: "https://www.questbridge.org"
+    deadline_month: 9
+    eligibility: "Low-income high-achievers, partner schools"
+  - name: "National Merit Scholarship"
+    url: "https://www.nationalmerit.org"
+    notes: "PSAT score determines semi-finalist status"
+  - name: "Regeneron Science Talent Search"
+    url: "https://www.societyforscience.org/regeneron-sts/"
+    eligibility: "STEM research"
+
+# =====================================================
+# Internship sources
+# =====================================================
+internships:
+  - id: handshake
+    name: "Handshake"
+    type: scrape
+    url: "https://app.joinhandshake.com"
+    requires_login: true
+    notes: "Requires student email login"
+
+  - id: linkedin
+    name: "LinkedIn Jobs"
+    type: scrape
+    url: "https://www.linkedin.com/jobs/"
+    requires_login: false
+    query_params:
+      experience_level: "internship"
+
+  # Company-specific Greenhouse / Ashby / Lever boards
+  - id: google_careers
+    name: "Google Careers"
+    type: greenhouse
+    slug: google
+    internship_filter: true
+
+  - id: openai_careers
+    name: "OpenAI Careers"
+    type: ashby
+    slug: openai
+
+  # Add companies the student is targeting
+
+# =====================================================
+# Filters applied to all scans
+# =====================================================
+title_filter:
+  # Only surface roles matching these
+  positive:
+    - "Intern"
+    - "Summer Intern"
+    - "New Grad"
+    - "Entry Level"
+  # Always exclude these
+  negative:
+    - "Senior"
+    - "Staff"
+    - "Principal"
+    - "Lead"
+    - "Manager"
+    - "Director"
+
+location_filter:
+  # Allow:
+  - "United States"
+  - "Remote"
+  # Block: (comment out the include above to use)

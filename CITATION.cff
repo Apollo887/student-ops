@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use student-ops in your research or work, please cite it."
+type: software
+title: "student-ops"
+abstract: "AI-powered college and career planning pipeline for students. Built on Claude Code."
+authors:
+  - family-names: "Guastaferro"
+    given-names: "Daniel"
+    alias: "Apollo887"
+repository-code: "https://github.com/Apollo887/student-ops"
+license: MIT
+version: "0.1.0"
+date-released: "2026-04-24"
+keywords:
+  - college planning
+  - financial aid
+  - scholarship search
+  - admissions
+  - career planning
+  - claude code
+  - ai assistant
+  - student tools

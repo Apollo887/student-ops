@@ -1,0 +1,75 @@
+# Student-Ops — Canonical States
+# Source of truth for student-ops tracker.
+#
+# Rule: The status field in applications.md must contain EXACTLY
+# one of these values (case-insensitive). No markdown bold (**),
+# no dates, no extra text. Dates go in the deadline/date columns.
+
+states:
+  - id: researching
+    label: Researching
+    aliases: [research, looking]
+    description: Early research phase, no decision yet
+    dashboard_group: researching
+
+  - id: evaluated
+    label: Evaluated
+    aliases: [scored]
+    description: Report completed, pending decision
+    dashboard_group: evaluated
+
+  - id: applied
+    label: Applied
+    aliases: [submitted, sent]
+    description: Application submitted
+    dashboard_group: applied
+
+  - id: deferred
+    label: Deferred
+    aliases: []
+    description: Deferred from ED/EA to regular decision pool
+    dashboard_group: pending
+
+  - id: waitlisted
+    label: Waitlisted
+    aliases: [waitlist]
+    description: On waitlist
+    dashboard_group: pending
+
+  - id: accepted
+    label: Accepted
+    aliases: [admitted, admit]
+    description: Admitted
+    dashboard_group: accepted
+
+  - id: rejected
+    label: Rejected
+    aliases: [denied]
+    description: Rejected
+    dashboard_group: rejected
+
+  - id: enrolled
+    label: Enrolled
+    aliases: [committed, matriculated]
+    description: Committed to attend
+    dashboard_group: enrolled
+
+  - id: declined
+    label: Declined
+    aliases: [withdrew, declined_offer]
+    description: Offer declined by student
+    dashboard_group: declined
+
+  - id: skip
+    label: SKIP
+    aliases: [no_apply, skip, pass]
+    description: Doesn't fit, don't apply
+    dashboard_group: skip
+
+# Types (for the Type column in applications.md)
+types:
+  - University
+  - Scholarship
+  - Internship
+  - Job
+  - Program        # non-degree (summer programs, bootcamps, etc.)
