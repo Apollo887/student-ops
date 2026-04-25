@@ -3,7 +3,7 @@
 > Colleges use AI to filter applicants. **I just gave students AI to *choose* colleges.**
 > Open-source AI college & career planning pipeline.
 
-[![CI](https://github.com/Apollo887/student-ops/actions/workflows/test.yml/badge.svg)](https://github.com/Apollo887/student-ops/actions/workflows/test.yml)
+[![CI](https://github.com/Apollo887/student-ops/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Apollo887/student-ops/actions/workflows/test.yml)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
