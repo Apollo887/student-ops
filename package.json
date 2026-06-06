@@ -12,7 +12,7 @@
     "test": "node test-all.mjs"
   },
   "dependencies": {
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.2.0",
     "playwright": "^1.45.0"
   },
   "devDependencies": {},
